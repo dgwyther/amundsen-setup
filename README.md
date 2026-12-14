@@ -1,1 +1,1 @@
-# wilkes-setup
+# amundsen-setup
