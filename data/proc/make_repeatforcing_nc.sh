@@ -7,7 +7,7 @@ infile="amundsen_v2.5km_1992_v1.2_cycle365_bry.nc"
 tmpdir="./tmp_cycles"
 mkdir -p $tmpdir
 
-X=20   # number of repeats
+X=40   # number of repeats
 
 for i in $(seq 0 $((X-1))); do
 
@@ -15,7 +15,7 @@ for i in $(seq 0 $((X-1))); do
 
     offset=$(echo "$i * 365" | bc)
 
-    outfile="${tmpdir}/bry_cycle_${i}.nc"
+    outfile=$(printf "${tmpdir}/bry_cycle_%03d.nc" $i)
     echo $outfile
 
     nccopy $infile $outfile
@@ -31,7 +31,6 @@ for i in $(seq 0 $((X-1))); do
 	ncks -O -d v3d_time,1, $outfile $outfile
 	ncks -O -d v2d_time,1, $outfile $outfile
 	ncks -O -d zeta_time,1, $outfile $outfile
-
         # --- shift all time variables ---
         ncap2 -O -s "temp_time=temp_time+${offset}; \
                      salt_time=salt_time+${offset}; \
